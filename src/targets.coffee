@@ -10,7 +10,7 @@ toArray = ( value ) ->
 getActiveTargets = ( node ) ->
   current = node
   result = undefined
-  while ( current? ) && ( ! result? )
+  while ( current? ) && ( !result? )
     active = current.options?.active ? current.active
     if active?
       result = toArray active
@@ -46,7 +46,7 @@ matchLineageTags = ( targeted, active ) ->
     ( targeted.every ( item ) -> matchTags item, active )
 
 matchUntargetedDescription = ( node, active ) ->
-  ( ! node.options?.targets? ) && ( matchDescription node, active )
+  ( !node.options?.targets? ) && ( matchDescription node, active )
 
 matchLineage = ( node, active ) ->
   targeted = getTargetedLineage node
@@ -68,7 +68,7 @@ shouldRun = ( node ) ->
     ( matchLineage node, active ) || ( hasMatchingDescendant node, active )
 
 shouldRunHook = ( node, options ) ->
-  if ! options?.targets?
+  if !options?.targets?
     true
   else
     active = getActiveTargets node

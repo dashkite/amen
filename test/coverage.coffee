@@ -19,15 +19,15 @@ do ->
       assert ( localTest "desc" ) instanceof PendingTest
       assert ( localTest description: "desc" ) instanceof PendingTest
 
-      assert ( localTest "desc", {} ) instanceof PendingTest
-      assert ( localTest "desc", ( -> true ) ) instanceof RunnableTest
-      assert ( localTest "desc", [] ) instanceof TestGroup
+      assert ( localTest "desc", {}) instanceof PendingTest
+      assert ( localTest "desc", ( -> true )) instanceof RunnableTest
+      assert ( localTest "desc", []) instanceof TestGroup
 
-      assert ( localTest { description: "desc" }, ( -> true ) ) instanceof RunnableTest
-      assert ( localTest { description: "desc" }, [] ) instanceof TestGroup
+      assert ( localTest { description: "desc" }, ( -> true )) instanceof RunnableTest
+      assert ( localTest { description: "desc" }, []) instanceof TestGroup
 
-      assert ( localTest "desc", {}, ( -> true ) ) instanceof RunnableTest
-      assert ( localTest "desc", {}, [] ) instanceof TestGroup
+      assert ( localTest "desc", {}, ( -> true )) instanceof RunnableTest
+      assert ( localTest "desc", {}, []) instanceof TestGroup
 
     test "TestChain behavior", [
 
@@ -35,13 +35,13 @@ do ->
         a = RunnableTest.make "a", ->
         b = RunnableTest.make "b", ->
         c = RunnableTest.make "c", ->
-        
+
         chain = a.and(b).and(c)
         assert chain instanceof TestChain
         assert.equal chain.children.length, 3
-        assert.equal chain.children[0], a
-        assert.equal chain.children[1], b
-        assert.equal chain.children[2], c
+        assert.equal chain.children[ 0 ], a
+        assert.equal chain.children[ 1 ], b
+        assert.equal chain.children[ 2 ], c
 
       test "executes chained tests sequentially", ->
         order = []
@@ -50,7 +50,7 @@ do ->
           order.push 1
         b = RunnableTest.make "b", ->
           order.push 2
-          
+
         chain = a.and(b)
         await chain.run()
         assert.deepEqual order, [ 1, 2 ]

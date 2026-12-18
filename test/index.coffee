@@ -12,13 +12,13 @@ run = ( name ) ->
   new Promise ( resolve ) ->
     path = join directory, "fixtures", "#{ name }.js"
     child = fork path, [], stdio: "pipe"
-    
+
     stdout = ""
     stderr = ""
-    
+
     child.stdout.on "data", ( data ) -> stdout += data.toString()
     child.stderr.on "data", ( data ) -> stderr += data.toString()
-    
+
     child.on "exit", ( code ) ->
       resolve { code, stdout, stderr }
 
@@ -40,18 +40,18 @@ do ->
     test "async iterator yields events in real-time", ->
       events = []
       suite = test "sub-suite", [
-        test "test A", -> new Promise (resolve) -> setTimeout resolve, 10
+        test "test A", -> new Promise ( resolve ) -> setTimeout resolve, 10
         test "test B", -> true
       ]
-      
+
       # We must run it to generate events
       runPromise = suite.run()
-      
+
       for await event from suite
         events.push type: event.type, description: event.test.description
-        
+
       await runPromise
-      
+
       assert.deepEqual events, [
         { type: "group:start", description: "sub-suite" }
         { type: "test:start", description: "test A" }
@@ -71,23 +71,23 @@ do ->
       suite = test "set suite", new Set [
         test "test in set", -> true
       ]
-      
+
       await suite.run()
-      assert.equal suite.children[0].status, "passed"
+      assert.equal suite.children[ 0 ].status, "passed"
 
     test "targeting tests", [
       test "tag targeting options filter tests", ->
         suite = test "targeted suite", { active: "deploy" }, [
-          test "deploy test", { targets: [ "deploy" ] }, -> true
-          test "other test", { targets: [ "other" ] }, -> true
+          test "deploy test", { targets: [ "deploy" ]}, -> true
+          test "other test", { targets: [ "other" ]}, -> true
           test "untargeted test", -> true
         ]
 
         await suite.run()
 
-        assert.equal suite.children[0].status, "passed"
-        assert.equal suite.children[1].status, "skipped"
-        assert.equal suite.children[2].status, "skipped"
+        assert.equal suite.children[ 0 ].status, "passed"
+        assert.equal suite.children[ 1 ].status, "skipped"
+        assert.equal suite.children[ 2 ].status, "skipped"
 
       test "hierarchical tag targeting requires all targeted lineage nodes to match", ->
         suite = test "hierarchical suite", {
@@ -105,12 +105,12 @@ do ->
 
         await suite.run()
 
-        blog = suite.children[0]
-        ecommerce = suite.children[1]
-        assert.equal blog.children[0].status, "skipped"
-        assert.equal blog.children[1].status, "passed"
-        assert.equal ecommerce.children[0].status, "skipped"
-        assert.equal ecommerce.children[1].status, "skipped"
+        blog = suite.children[ 0 ]
+        ecommerce = suite.children[ 1 ]
+        assert.equal blog.children[ 0 ].status, "skipped"
+        assert.equal blog.children[ 1 ].status, "passed"
+        assert.equal ecommerce.children[ 0 ].status, "skipped"
+        assert.equal ecommerce.children[ 1 ].status, "skipped"
 
       test "targeting by description name", ->
         suite = test "name suite", [
@@ -121,8 +121,8 @@ do ->
 
         await suite.run()
 
-        assert.equal suite.children[0].status, "passed"
-        assert.equal suite.children[1].status, "skipped"
+        assert.equal suite.children[ 0 ].status, "passed"
+        assert.equal suite.children[ 1 ].status, "skipped"
 
       test "targeting untargeted leaf by description inside targeted group", ->
         suite = test "mixed suite", { active: "Computes" }, [
@@ -134,9 +134,9 @@ do ->
 
         await suite.run()
 
-        hasher = suite.children[0]
-        assert.equal hasher.children[0].status, "passed"
-        assert.equal hasher.children[1].status, "skipped"
+        hasher = suite.children[ 0 ]
+        assert.equal hasher.children[ 0 ].status, "passed"
+        assert.equal hasher.children[ 1 ].status, "skipped"
 
       test "unnamed group and array chaining with .and", ->
         order = []
@@ -145,8 +145,8 @@ do ->
           test "parallel b", -> order.push "b"
         ]
         await unnamed.run()
-        assert.equal unnamed.children[0].status, "passed"
-        assert.equal unnamed.children[1].status, "passed"
+        assert.equal unnamed.children[ 0 ].status, "passed"
+        assert.equal unnamed.children[ 1 ].status, "passed"
 
         first = test "prerequisite", ->
           throw new Error "prerequisite failed"
@@ -162,7 +162,7 @@ do ->
       test "target-tagged .before and .after hooks filter by active targets", ->
         # 1. When active is [ "validate" ], deploy/undeploy hooks are skipped while unconditional hooks run
         events = []
-        validateOnly = ( test "validate-only suite", { active: [ "validate" ] }, [
+        validateOnly = ( test "validate-only suite", { active: [ "validate" ]}, [
           test "check", { targets: "validate" }, -> events.push "validate"
         ])
           .before -> events.push "always-before"
@@ -175,7 +175,7 @@ do ->
 
         # 2. When active includes deploy, validate, and undeploy (CI mode), all hooks run in lifecycle order
         ciEvents = []
-        ciSuite = ( test "ci suite", { active: [ "deploy", "validate", "undeploy" ] }, [
+        ciSuite = ( test "ci suite", { active: [ "deploy", "validate", "undeploy" ]}, [
           test "check", { targets: "validate" }, -> ciEvents.push "validate"
         ])
           .before { targets: "deploy" }, -> ciEvents.push "deploy"
@@ -198,7 +198,7 @@ do ->
 
         # 4. Async iteration (for await / print) waits for async .before hooks before starting children
         streamEvents = []
-        streamed = ( test "streamed suite", { active: [ "deploy", "validate", "undeploy" ] }, [
+        streamed = ( test "streamed suite", { active: [ "deploy", "validate", "undeploy" ]}, [
           test "child check", { targets: "validate" }, ->
             streamEvents.push "validate"
         ])

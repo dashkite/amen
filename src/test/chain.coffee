@@ -54,7 +54,7 @@ class TestChain extends AbstractTest
   _iterate: ->
     if @description?
       yield type: "group:start", test: @
-    
+
     runPromise = @run()
     await @_ready
     if @_beforeError?
@@ -63,11 +63,11 @@ class TestChain extends AbstractTest
       for child in @children
         for await event from child
           yield event
-        
+
     await runPromise
     if @_afterError?
       yield type: "test:failure", test: @, error: @_afterError
-    
+
     if @description?
       yield type: "group:end", test: @
 

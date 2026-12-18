@@ -7,7 +7,7 @@ parseHook = ( args ) ->
     callback: args[ 0 ]
   else
     [ options, callback ] = args
-    { options: ( options ? {} ), callback }
+    { options: ( options ? {}), callback }
 
 class AbstractTest
   constructor: ->
@@ -51,7 +51,7 @@ class AbstractTest
         else
           @_resolve @
       catch error
-        unless ready
+        if !ready
           @_beforeError = error
           @_hookError = error
           @_markReady()

@@ -21,11 +21,11 @@ timeout = ( wait, promise ) ->
     promise
 
 class RunnableTest extends chainable AbstractTest
-  @make: ( description, definition, options = {} ) ->
+  @make: ( description, definition, options = {}) ->
     Object.assign ( new @ ), { description, definition, options }
 
   apply: ->
-    if ! shouldRun @
+    if !shouldRun @
       @status = "skipped"
     else
       result = @definition.call @

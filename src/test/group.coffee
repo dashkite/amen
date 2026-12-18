@@ -21,11 +21,11 @@ concurrentMerge = ( iterables ) ->
   queue
 
 class TestGroup extends chainable AbstractTest
-  @make: ( description, definition, options = {} ) ->
+  @make: ( description, definition, options = {}) ->
     instance = Object.assign ( new @ ), { description, definition, options }
     instance.children = []
     for child from definition
-      unless child instanceof AbstractTest
+      if !( child instanceof AbstractTest )
         throw new Error "Invalid child test: must be an instance of AbstractTest"
       child.parent = instance
       instance.children.push child

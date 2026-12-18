@@ -1,7 +1,7 @@
 import { AbstractTest } from "./abstract"
 
 class PendingTest extends AbstractTest
-  @make: ( description, options = {} ) ->
+  @make: ( description, options = {}) ->
     Object.assign ( new @ ), { description, options }
 
   run: ->
