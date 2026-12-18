@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "@dashkite/generic": "^0.9.32",
-    "@dashkite/joy": "^0.12.45",
+    "@dashkite/joy": "github:dashkite/joy#v0.12.46-alpha.1",
     "@dashkite/river": "^0.0.14"
   }
 }
