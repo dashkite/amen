@@ -36,7 +36,8 @@
   "scripts": {
     "test": "genie test",
     "build": "genie build",
-    "release": "genie release"
+    "release": "genie release",
+    "prepare": "genie -x module -- build"
   },
   "devDependencies": {
     "@dashkite/assert": "0.7.18",
@@ -50,7 +51,7 @@
   },
   "dependencies": {
     "@dashkite/generic": "^0.9.32",
-    "@dashkite/joy": "link:../joy",
-    "@dashkite/river": "link:../river"
+    "@dashkite/joy": "^0.12.45",
+    "@dashkite/river": "^0.0.14"
   }
 }
